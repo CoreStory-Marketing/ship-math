@@ -1,0 +1,20 @@
+{
+  "site": {
+    "id": "ship-math",
+    "name": "Ship Math",
+    "canonicalOrigin": "https://ship-math.corestory.ai",
+    "canonicalParent": "https://corestory.ai"
+  },
+  "pages": {
+    "explainer": {
+      "source": "pages/explainer.html",
+      "publicPath": "/",
+      "title": "Ship Math \u2014 How to Measure AI Productivity by What It Ships"
+    },
+    "calculator": {
+      "source": "pages/calculator.html",
+      "publicPath": "/calculator/",
+      "title": "Ship Math Calculator \u2014 Model AI Engineering ROI"
+    }
+  }
+}

@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ship Math — Stop Tokenmaxxing. Start ROImaxxing.</title>
+<meta name="description" content="Model AI engineering ROI from hours saved, engineering cost, and token spend with the Ship Math calculator.">
+<link rel="canonical" href="https://ship-math.corestory.ai/calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CoreStory">
+<meta property="og:title" content="Ship Math Calculator — Model AI Engineering ROI">
+<meta property="og:description" content="Model AI engineering ROI from hours saved, engineering cost, and token spend.">
+<meta property="og:url" content="https://ship-math.corestory.ai/calculator/">
+<meta property="og:image" content="https://ship-math.corestory.ai/assets/ship-math-calculator-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ship Math Calculator — Model AI Engineering ROI">
+<meta name="twitter:description" content="Model AI engineering ROI from hours saved, engineering cost, and token spend.">
+<meta name="twitter:image" content="https://ship-math.corestory.ai/assets/ship-math-calculator-og.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@500;600;700&family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Typography currently loads from Google Fonts. -->
+<script>window.SHIP_MATH_ANALYTICS={key:'phc_REPLACE_WITH_SELF_HOSTED_PROJECT_KEY',host:'https://posthog.lab.corestory.ai',pageId:'calculator'};</script>
+<script src="analytics-config.js"></script>
+<script src="analytics-consent.js"></script>
+<script src="calc-math.js"></script>
+<script src="input-telemetry.js"></script>
+<style>
+  :root{
+    --gold:#FFD83A;
+    --amber:#FFAC00;
+    --black:#000000;
+    --ink:#0a0a0a;
+    --panel:#111210;
+    --panel-2:#161714;
+    --line:#26271f;
+    --line-2:#33342b;
+    --mint:#81E19D;
+    --carnation:#EE4F61;
+    --teal:#378794;
+    --forest:#425F57;
+    --text:#EDEDE6;
+    --muted:#8d8f82;
+    --muted-2:#5f6157;
+    --cond:'Roboto Condensed',system-ui,sans-serif;
+    --body:'Roboto',system-ui,sans-serif;
+    --mono:'Roboto Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;background:var(--black);color:var(--text);
+    font-family:var(--body);font-weight:400;line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(circle at 80% -10%, rgba(255,216,58,.06), transparent 45%);
+  }
+  a{color:var(--gold);text-decoration:none;}
+  [hidden]{display:none!important;}
+  .privacy-bar{position:fixed;z-index:100;left:18px;right:18px;bottom:18px;max-width:760px;margin:auto;
+    padding:18px;background:#15160f;border:1px solid var(--line-2);border-radius:10px;box-shadow:0 16px 50px rgba(0,0,0,.6);}
+  .privacy-bar p{margin:0 0 14px;color:#d7d8ce;font-size:14px;}
+  .privacy-actions{display:flex;gap:10px;flex-wrap:wrap;}
+  .privacy-action,.privacy-manage{font:600 13px var(--mono);border-radius:6px;cursor:pointer;}
+  .privacy-action{min-width:150px;padding:10px 14px;border:1px solid var(--gold);background:transparent;color:var(--gold);}
+  .privacy-action:focus-visible,.privacy-manage:focus-visible{outline:3px solid #71ABDD;outline-offset:3px;}
+  .privacy-manage{padding:0;border:0;background:none;color:var(--gold);text-decoration:underline;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+
+  /* header */
+  header.site{border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50;
+    background:rgba(0,0,0,.82);backdrop-filter:blur(8px);}
+  .site .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;}
+  /* Canonical reverse-gold wordmark. Its intrinsic viewBox owns the ratio;
+     the link padding preserves clear space without modifying the asset. */
+  .brand-link{display:inline-flex;align-items:center;padding:7px 0;line-height:0;}
+  .brand-link:focus-visible{outline:3px solid #71ABDD;outline-offset:4px;border-radius:2px;}
+  .brand-link img{display:block;width:auto;height:32px;max-width:min(48vw,128px);}
+  .nav-note{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;}
+
+  /* hero */
+  .hero{padding:74px 0 26px;}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.24em;text-transform:uppercase;
+    color:var(--amber);margin:0 0 18px;}
+  h1{font-family:var(--cond);font-weight:700;line-height:.98;letter-spacing:-.01em;
+    font-size:clamp(40px,7vw,76px);margin:0;}
+  h1 .strike{color:var(--muted-2);position:relative;white-space:nowrap;}
+  h1 .strike::after{content:"";position:absolute;left:-2%;right:-2%;top:54%;height:5px;
+    background:var(--carnation);transform:rotate(-2.2deg);border-radius:3px;}
+  h1 .pop{color:var(--gold);}
+  .lede{max-width:660px;margin:26px 0 0;font-size:18px;color:#cfd0c6;font-weight:300;}
+  .lede b{color:var(--text);font-weight:500;}
+
+  /* step rail */
+  .rail{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin:40px 0 8px;
+    border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel);}
+  .rail a{padding:15px 14px;border-right:1px solid var(--line);display:flex;flex-direction:column;
+    gap:3px;transition:background .18s;}
+  .rail a:last-child{border-right:none;}
+  .rail a:hover{background:var(--panel-2);}
+  .rail .n{font-family:var(--mono);font-size:11px;color:var(--muted-2);letter-spacing:.1em;}
+  .rail .s{font-family:var(--cond);font-weight:600;font-size:18px;color:var(--text);}
+  .rail .d{font-size:11.5px;color:var(--muted);line-height:1.3;}
+
+  @media(max-width:620px){.rail{grid-template-columns:1fr 1fr;}.rail a:nth-child(2){border-right:none;}.rail a:nth-child(n+3){border-top:1px solid var(--line);}.rail a:last-child{grid-column:1 / -1;border-right:none;}.step-head{align-items:flex-start;flex-wrap:wrap;}.step-head .role{margin-left:0;width:100%;}.triplet{gap:8px;}.triplet .mini{padding:8px;}.triplet .mini b{font-size:13px;}.ctrl label{font-size:13px;}.close{padding-left:24px;padding-right:24px;}}
+
+  /* working area */
+  .work{display:grid;grid-template-columns:1fr 1fr;gap:30px;padding:34px 0 20px;align-items:start;}
+  @media(max-width:880px){.work{grid-template-columns:1fr;}}
+
+  .col-inputs{display:flex;flex-direction:column;gap:20px;}
+  .step{border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden;}
+  .step-head{display:flex;align-items:baseline;gap:12px;padding:16px 20px 4px;}
+  .step-head .num{font-family:var(--mono);font-size:12px;color:var(--gold);letter-spacing:.12em;}
+  .step-head h2{font-family:var(--cond);font-weight:700;font-size:24px;margin:0;letter-spacing:.01em;}
+  .step-head .role{font-family:var(--mono);font-size:10.5px;color:var(--muted);text-transform:uppercase;
+    letter-spacing:.12em;margin-left:auto;}
+  .step p.note{margin:2px 20px 14px;font-size:13.5px;color:var(--muted);line-height:1.5;}
+  .controls{padding:4px 20px 20px;display:flex;flex-direction:column;gap:16px;}
+
+  .ctrl{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 14px;}
+  .ctrl label{font-size:13.5px;color:#c9cabf;}
+  .ctrl .val{font-family:var(--mono);font-weight:500;font-size:15px;color:var(--gold);
+    justify-self:end;min-width:64px;text-align:right;}
+  .ctrl input[type=range]{grid-column:1 / -1;-webkit-appearance:none;appearance:none;width:100%;
+    height:4px;border-radius:3px;background:var(--line-2);outline:none;margin:4px 0 0;}
+  .ctrl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;
+    width:17px;height:17px;border-radius:50%;background:var(--gold);cursor:pointer;
+    border:3px solid #1a1a14;box-shadow:0 0 0 1px var(--gold);}
+  .ctrl input[type=range]::-moz-range-thumb{width:17px;height:17px;border-radius:50%;
+    background:var(--gold);cursor:pointer;border:3px solid #1a1a14;box-shadow:0 0 0 1px var(--gold);}
+  .triplet{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  .triplet .mini{border:1px solid var(--line);border-radius:9px;padding:9px 10px;background:var(--ink);}
+  .triplet .mini span{display:block;font-family:var(--mono);font-size:10px;color:var(--muted);
+    letter-spacing:.08em;text-transform:uppercase;}
+  .triplet .mini b{font-family:var(--mono);font-weight:500;color:var(--gold);font-size:15px;}
+  .triplet input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;
+    border-radius:3px;background:var(--line-2);outline:none;margin:8px 0 0;}
+  .triplet input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;
+    width:14px;height:14px;border-radius:50%;background:var(--gold);cursor:pointer;}
+  .triplet input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;
+    background:var(--gold);cursor:pointer;border:none;}
+  .consensus{margin-top:6px;font-family:var(--mono);font-size:12px;color:var(--mint);}
+
+  /* readout */
+  .col-readout{position:sticky;top:84px;display:flex;flex-direction:column;gap:18px;}
+  @media(max-width:880px){.col-readout{position:static;}}
+  .readout{border:1px solid var(--line-2);border-radius:16px;background:
+    linear-gradient(180deg,var(--panel-2),var(--ink));overflow:hidden;}
+  .recovered{padding:24px 24px 18px;border-bottom:1px solid var(--line);}
+  .recovered .lab{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--muted);}
+  .recovered .big{font-family:var(--mono);font-weight:600;color:var(--gold);
+    font-size:clamp(44px,8vw,64px);line-height:1;margin:8px 0 4px;letter-spacing:-.01em;}
+  .recovered .sub{font-size:13px;color:var(--muted);}
+  .pair{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);}
+  .pair .cell{padding:16px 24px;}
+  .pair .cell+.cell{border-left:1px solid var(--line);}
+  .cell .lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);}
+  .cell .num{font-family:var(--mono);font-weight:500;font-size:26px;margin-top:5px;}
+  .num.mint{color:var(--mint);} .num.gold{color:var(--gold);} .num.text{color:var(--text);}
+
+  /* ledger grid */
+  .ledger{padding:20px 24px 22px;border-bottom:1px solid var(--line);}
+  .ledger .hd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:13px;}
+  .ledger .hd .t{font-family:var(--cond);font-weight:600;font-size:16px;}
+  .ledger .hd .y{font-family:var(--mono);font-size:12px;color:var(--mint);}
+  .grid{display:flex;flex-wrap:wrap;gap:4px;}
+  .cellbox{width:13px;height:13px;border-radius:3px;background:transparent;
+    border:1px solid var(--line-2);transition:background .25s,border-color .25s,box-shadow .25s;}
+  .cellbox.on{background:var(--gold);border-color:var(--gold);box-shadow:0 0 7px rgba(255,216,58,.55);}
+  .ledger .cap{margin-top:12px;font-size:12.5px;color:var(--muted);line-height:1.45;}
+  .ledger .cap b{color:var(--text);}
+
+  /* burn vs earn */
+  .be{padding:20px 24px 22px;}
+  .be .t{font-family:var(--cond);font-weight:600;font-size:16px;margin-bottom:14px;}
+  .bar-row{display:grid;grid-template-columns:74px 1fr 92px;align-items:center;gap:12px;margin-bottom:11px;}
+  .bar-row .k{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
+  .track{height:16px;background:var(--ink);border:1px solid var(--line);border-radius:4px;overflow:hidden;}
+  .fill{height:100%;width:0;transition:width .4s ease;}
+  .fill.earn{background:linear-gradient(90deg,var(--mint),#5bc47c);}
+  .fill.burn{background:linear-gradient(90deg,var(--carnation),#b83847);}
+  .bar-row .v{font-family:var(--mono);font-size:13px;text-align:right;}
+  .be .cap{font-size:12.5px;color:var(--muted);margin-top:6px;}
+
+  /* ratio cards */
+  .ratios{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .rcard{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:15px 16px;}
+  .rcard .lab{font-size:12px;color:var(--muted);line-height:1.3;min-height:31px;}
+  .rcard .num{font-family:var(--mono);font-weight:500;font-size:24px;color:var(--gold);margin-top:6px;}
+  .rcard .num.dim{color:var(--text);}
+
+  /* closing */
+  .close{border-top:1px solid var(--line);margin-top:30px;padding:50px 0 0;}
+  .close h2{font-family:var(--cond);font-weight:700;font-size:clamp(28px,4vw,40px);margin:0 0 14px;letter-spacing:-.01em;}
+  .close p{max-width:620px;color:#cfd0c6;font-weight:300;font-size:17px;}
+  .chain{font-family:var(--mono);color:var(--gold);font-size:14px;letter-spacing:.04em;margin:22px 0 30px;}
+  .cta{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:#000;
+    font-family:var(--cond);font-weight:700;font-size:17px;letter-spacing:.01em;
+    padding:14px 26px;border-radius:10px;transition:transform .15s,box-shadow .15s;}
+  .cta:hover{transform:translateY(-2px);box-shadow:0 8px 26px rgba(255,216,58,.22);}
+  .disclaimer{font-size:12px;color:var(--muted-2);margin:42px 0 0;max-width:680px;line-height:1.5;}
+  footer{border-top:1px solid var(--line);margin-top:54px;padding:26px 0 60px;font-size:12.5px;color:var(--muted-2);}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .fill,.cellbox,.cta{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site" data-surface="banner">
+  <div class="wrap">
+    <a class="brand-link" href="https://corestory.ai/" aria-label="CoreStory home" data-content-id="corestory/home" data-content-type="site" data-external="corestory">
+      <img src="assets/CoreStory-Logo-Rev-Gold-RGB.svg" alt="CoreStory">
+    </a>
+    <div class="nav-note">Ship Math · ROImaxxing calculator</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">AI productivity measurement</p>
+    <h1><span class="strike">Tokenmaxxing</span>.<br>Start <span class="pop">ROImaxxing</span>.</h1>
+    <p class="lede">Token volume measures what AI <b>consumes</b>. It says nothing about what your team <b>ships</b>. Ship Math traces one agent or MCP call all the way to recovered engineering dollars. Move the sliders and watch the chain resolve. It loads with a real-shaped ticket, <b>ENG&#8209;4821</b>, a COBOL premium routine ported to Java.</p>
+
+    <nav class="rail">
+      <a href="#tag"><span class="n">01</span><span class="s">Tag</span><span class="d">Label every call</span></a>
+      <a href="#bind"><span class="n">02</span><span class="s">Bind</span><span class="d">Tie calls to the ticket</span></a>
+      <a href="#baseline"><span class="n">03</span><span class="s">Baseline</span><span class="d">Hours without the agent</span></a>
+      <a href="#credit"><span class="n">04</span><span class="s">Credit</span><span class="d">Which calls earned it</span></a>
+      <a href="#bank"><span class="n">05</span><span class="s">Bank</span><span class="d">Resolve to dollars</span></a>
+    </nav>
+  </section>
+
+  <div class="work">
+
+    <!-- INPUTS -->
+    <div class="col-inputs">
+
+      <div class="step" id="tag">
+        <div class="step-head"><span class="num">01 · 02</span><h2>Tag &amp; Bind</h2><span class="role">tracking · tickets</span></div>
+        <p class="note">Instrument every call and tag it to what it worked on. Then bind the cluster to the ticket it advanced and stamp the ticket's story points across it. Each call gains an outcome and a size.</p>
+        <div class="controls" id="bind">
+          <div class="ctrl">
+            <label for="points">Story points on the ticket</label>
+            <span class="val" id="points-v">8</span>
+            <input type="range" id="points" aria-label="Story points on the ticket" min="1" max="40" step="1" value="8">
+          </div>
+          <div class="ctrl">
+            <label for="calls">Total calls fired (agent + MCP)</label>
+            <span class="val" id="calls-v">38</span>
+            <input type="range" id="calls" aria-label="Total calls fired by agents and MCP" min="1" max="120" step="1" value="38">
+          </div>
+          <div class="ctrl">
+            <label for="credited">Calls that moved the ticket</label>
+            <span class="val" id="credited-v">7</span>
+            <input type="range" id="credited" aria-label="Calls that moved the ticket" min="1" max="120" step="1" value="7">
+          </div>
+        </div>
+      </div>
+
+      <div class="step" id="baseline">
+        <div class="step-head"><span class="num">03</span><h2>Baseline</h2><span class="role">introspection · time</span></div>
+        <p class="note">Ask several models the manual baseline: how long does this ticket take with no agent help? Take consensus, scored for confidence. Subtract the assisted time to get hours saved.</p>
+        <div class="controls">
+          <div class="triplet">
+            <div class="mini"><span>Model A</span><b id="ma-v">22h</b><input type="range" id="ma" aria-label="Model A manual baseline hours" min="1" max="80" step="1" value="22"></div>
+            <div class="mini"><span>Model B</span><b id="mb-v">24h</b><input type="range" id="mb" aria-label="Model B manual baseline hours" min="1" max="80" step="1" value="24"></div>
+            <div class="mini"><span>Model C</span><b id="mc-v">26h</b><input type="range" id="mc" aria-label="Model C manual baseline hours" min="1" max="80" step="1" value="26"></div>
+          </div>
+          <div class="consensus" id="consensus">Consensus baseline: 24.0h</div>
+          <div class="ctrl">
+            <label for="assisted">Actual assisted time</label>
+            <span class="val" id="assisted-v">6h</span>
+            <input type="range" id="assisted" aria-label="Actual assisted time in hours" min="0" max="60" step="1" value="6">
+          </div>
+        </div>
+      </div>
+
+      <div class="step" id="bank">
+        <div class="step-head"><span class="num">05</span><h2>Bank</h2><span class="role">ratios · dollars</span></div>
+        <p class="note">Convert hours saved to loaded engineering cost, and price the token spend. The chain closes on dollars recovered per dollar spent. Call it ratiomaxxing if you want. The ratios are the whole point.</p>
+        <div class="controls">
+          <div class="ctrl">
+            <label for="rate">Loaded engineering cost ($/hour)</label>
+            <span class="val" id="rate-v">$120</span>
+            <input type="range" id="rate" aria-label="Loaded engineering cost in dollars per hour" min="40" max="300" step="5" value="120">
+          </div>
+          <div class="ctrl">
+            <label for="tokens">Token spend on the ticket (millions)</label>
+            <span class="val" id="tokens-v">1.4M</span>
+            <input type="range" id="tokens" aria-label="Token spend on the ticket in millions" min="0.1" max="10" step="0.1" value="1.4">
+          </div>
+          <div class="ctrl">
+            <label for="price">Blended token price ($ / million)</label>
+            <span class="val" id="price-v">$12</span>
+            <input type="range" id="price" aria-label="Blended token price in dollars per million" min="1" max="30" step="0.5" value="12">
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- READOUT -->
+    <div class="col-readout">
+      <div class="readout">
+        <div class="recovered">
+          <div class="lab">Dollars recovered on this ticket</div>
+          <div class="big" id="r-dollars">$2,160</div>
+          <div class="sub" id="r-dollars-sub">18.0 hours saved at $120/hour</div>
+        </div>
+        <div class="pair">
+          <div class="cell"><div class="lab">Return on spend</div><div class="num mint" id="r-roi">129×</div></div>
+          <div class="cell"><div class="lab">Token cost</div><div class="num text" id="r-tokencost">$16.80</div></div>
+        </div>
+
+        <div class="ledger" id="credit">
+          <div class="hd"><span class="t">Call ledger</span><span class="y" id="r-yield">5.4× yield gap</span></div>
+          <div class="grid" id="grid"></div>
+          <div class="cap"><b id="r-credit-line">7 of 38 calls</b> earned the close. The lit cells carry the same points and the same hours the full set got charged for. Tokenmaxxing scores every cell the same.</div>
+        </div>
+
+        <div class="be">
+          <div class="t">Burn vs. earn</div>
+          <div class="bar-row"><span class="k">Earn</span><div class="track"><div class="fill earn" id="bar-earn"></div></div><span class="v mint" id="be-earn" style="color:var(--mint)">$2,160</span></div>
+          <div class="bar-row"><span class="k">Burn</span><div class="track"><div class="fill burn" id="bar-burn"></div></div><span class="v" id="be-burn" style="color:var(--carnation)">$16.80</span></div>
+          <div class="cap">Tokens are the cheap part. The recovered engineering time is the expensive part. Counting the first tells you nothing about the second.</div>
+        </div>
+      </div>
+
+      <div class="ratios">
+        <div class="rcard"><div class="lab">Points per credited call</div><div class="num" id="r-ppc">1.14</div></div>
+        <div class="rcard"><div class="lab">Points per call (all)</div><div class="num dim" id="r-ppa">0.21</div></div>
+        <div class="rcard"><div class="lab">Hours saved per credited call</div><div class="num" id="r-hpc">2.6</div></div>
+        <div class="rcard"><div class="lab">Tickets per million tokens</div><div class="num dim" id="r-tpm">0.71</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <section class="close">
+    <h2>Move past the token chart.</h2>
+    <p>Ship Math gives you the full chain. Tag every call. Bind it to the ticket. Baseline the manual hours. Credit the calls that earned the close. Bank the result in dollars. The calls that move tickets are the ones retrieving verified context, which is why grounded context recovers more hours per call than raw generation volume. CoreStory is that context layer, and it is the reason agent task resolution improves by 44% with the right context in place.</p>
+    <div class="chain">Tag&nbsp;&rarr;&nbsp;Bind&nbsp;&rarr;&nbsp;Baseline&nbsp;&rarr;&nbsp;Credit&nbsp;&rarr;&nbsp;Bank</div>
+    <a class="cta" data-cta-location="calculator-final" href="https://corestory.ai/talk-to-an-expert" data-content-id="corestory/talk-to-an-expert" data-content-type="conversion" data-external="corestory">Talk to an expert &rarr;</a>
+    <p class="disclaimer">Figures are illustrative and default to a representative ticket (ENG&#8209;4821). The return-on-spend multiple divides recovered dollars by token cost alone, which is why it reads high. Add your platform and license costs to the denominator for a full picture. The ranking it produces across tickets and call types holds either way.</p>
+  </section>
+
+</div>
+
+<footer data-surface="footer">
+  <div class="wrap">
+    <span>CoreStory · Verified context for AI engineering</span>
+    <span class="nav-note">Ship Math</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var analytics = window.ShipMathAnalytics;
+  var calculatorStarted = false;
+  var computeTimer;
+  var INPUT_CHANGE_SETTLE_MS = 400;
+  var inputTelemetry = analytics && window.ShipMathInputTelemetry ?
+    window.ShipMathInputTelemetry.create({
+      delay: INPUT_CHANGE_SETTLE_MS,
+      setTimeout: function(fn, delay){ return window.setTimeout(fn, delay); },
+      clearTimeout: function(timer){ window.clearTimeout(timer); },
+      capture: function(controlId, valueBucket){
+        analytics.capture('shipmath.calculator_input_changed',{
+          control_id:controlId,
+          value_bucket:valueBucket
+        });
+      }
+    }) : null;
+  window.__SHIP_MATH_CANCEL_INPUT_TELEMETRY__ = function () {
+    window.clearTimeout(computeTimer);
+    if (inputTelemetry) inputTelemetry.cancel();
+  };
+  var $ = function(id){ return document.getElementById(id); };
+
+  var ids = ['points','calls','credited','ma','mb','mc','assisted','rate','tokens','price'];
+  var el = {};
+  ids.forEach(function(id){ el[id] = $(id); });
+
+  // animated number display
+  var current = {};
+  function animate(node, target, fmt){
+    if(node._raf) cancelAnimationFrame(node._raf);
+    var start = (typeof current[node.id] === 'number') ? current[node.id] : target;
+    if(reduce){ current[node.id]=target; node.textContent=fmt(target); return; }
+    var t0=null, dur=380;
+    function frame(ts){
+      if(!t0) t0=ts;
+      var p=Math.min((ts-t0)/dur,1);
+      var e=1-Math.pow(1-p,3);
+      var v=start+(target-start)*e;
+      current[node.id]=v;
+      node.textContent=fmt(v);
+      if(p<1) node._raf=requestAnimationFrame(frame);
+      else { current[node.id]=target; node.textContent=fmt(target); }
+    }
+    node._raf=requestAnimationFrame(frame);
+  }
+  var money = function(v){ return '$'+Math.round(v).toLocaleString('en-US'); };
+  var money2 = function(v){ return '$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); };
+  var x1 = function(v){ return v.toFixed(1); };
+  var x2 = function(v){ return v.toFixed(2); };
+  var xround = function(v){ return Math.round(v).toLocaleString('en-US'); };
+
+  // build ledger grid
+  var gridEl = $('grid');
+  var cells = [];
+  function buildGrid(n){
+    gridEl.innerHTML='';
+    cells=[];
+    for(var i=0;i<n;i++){
+      var c=document.createElement('div');
+      c.className='cellbox';
+      gridEl.appendChild(c);
+      cells.push(c);
+    }
+  }
+  var lastN = -1;
+
+  function compute(){
+    var points = +el.points.value;
+    var calls = +el.calls.value;
+    // clamp credited to calls (DOM write-back; the math clamps independently)
+    if(+el.credited.value > calls){ el.credited.value = calls; }
+    el.credited.max = calls;
+
+    var ma=+el.ma.value, mb=+el.mb.value, mc=+el.mc.value;
+    var assisted=+el.assisted.value;
+    var rate=+el.rate.value;
+    var tokensM=+el.tokens.value;
+    var price=+el.price.value;
+
+    // All math lives in calc-math.js (unit-tested; see test/calc-math.test.js).
+    // This function only owns DOM state and animation.
+    var m = window.ShipMathCalc.compute({
+      points: points,
+      calls: calls,
+      credited: +el.credited.value,
+      ma: ma, mb: mb, mc: mc,
+      assisted: assisted,
+      rate: rate,
+      tokens: tokensM,
+      price: price
+    });
+    var credited = m.credited;
+    var baseline = m.baseline;
+    var saved = m.saved;
+    var dollars = m.dollars;
+    var tokenCost = m.tokenCost;
+    var roi = m.roi;
+    var ppc = m.ppc;   // points per credited call
+    var ppa = m.ppa;   // points per call
+    var hpc = m.hpc;   // hours per credited call
+    var tpm = m.tpm;   // tickets per million tokens
+    var yieldGap = m.yield;
+
+    // slider value labels
+    $('points-v').textContent = points;
+    $('calls-v').textContent = calls;
+    $('credited-v').textContent = credited;
+    $('ma-v').textContent = ma+'h';
+    $('mb-v').textContent = mb+'h';
+    $('mc-v').textContent = mc+'h';
+    $('assisted-v').textContent = assisted+'h';
+    $('rate-v').textContent = '$'+rate;
+    $('tokens-v').textContent = tokensM.toFixed(1)+'M';
+    $('price-v').textContent = '$'+price;
+    $('consensus').textContent = 'Consensus baseline: '+baseline.toFixed(1)+'h';
+
+    // headline readouts
+    animate($('r-dollars'), dollars, money);
+    $('r-dollars-sub').textContent = saved.toFixed(1)+' hours saved at $'+rate+'/hour';
+    animate($('r-roi'), roi, function(v){ return Math.round(v)+'\u00D7'; });
+    animate($('r-tokencost'), tokenCost, money2);
+
+    // ratios
+    animate($('r-ppc'), ppc, x2);
+    animate($('r-ppa'), ppa, x2);
+    animate($('r-hpc'), hpc, x1);
+    animate($('r-tpm'), tpm, x2);
+
+    // ledger
+    if(calls !== lastN){ buildGrid(calls); lastN=calls; }
+    for(var i=0;i<cells.length;i++){
+      if(i<credited) cells[i].classList.add('on');
+      else cells[i].classList.remove('on');
+    }
+    $('r-yield').textContent = yieldGap.toFixed(1)+'\u00D7 yield gap';
+    $('r-credit-line').textContent = credited+' of '+calls+' call'+(calls===1?'':'s');
+
+    // burn vs earn bars (scaled to the larger value)
+    var maxV = Math.max(dollars, tokenCost, 1);
+    $('bar-earn').style.width = (dollars/maxV*100)+'%';
+    $('bar-burn').style.width = (Math.max(tokenCost/maxV*100, tokenCost>0?1.2:0))+'%';
+    $('be-earn').textContent = money(dollars);
+    $('be-burn').textContent = money2(tokenCost);
+  }
+
+  ids.forEach(function(id){
+    el[id].addEventListener('input', function(){
+      if(analytics && window.__SHIP_MATH_ANALYTICS_ALLOWED__ && window.__SHIP_MATH_ANALYTICS_ALLOWED__()){
+        if(!calculatorStarted){
+          calculatorStarted=true;
+          analytics.capture('shipmath.calculator_started',{control_id:id});
+        }
+        var value=+el[id].value;
+        var bucket = id==='rate' ? analytics.bucket(value,[75,125,200],['<=75','76-125','126-200','201+']) :
+          id==='tokens' ? analytics.bucket(value,[0.5,2,5],['<=0.5M','0.6-2M','2.1-5M','5M+']) :
+          id==='price' ? analytics.bucket(value,[5,12,20],['<=5','6-12','13-20','21+']) :
+          analytics.bucket(value,[5,20,50],['<=5','6-20','21-50','51+']);
+        if(inputTelemetry) inputTelemetry.input(id, bucket);
+      }
+      compute();
+      if(analytics && window.__SHIP_MATH_ANALYTICS_ALLOWED__ && window.__SHIP_MATH_ANALYTICS_ALLOWED__()){
+        window.clearTimeout(computeTimer);
+        computeTimer=window.setTimeout(function(){
+          // Same tested module as compute() — the analytics numbers must
+          // never drift from what the page displays.
+          var snap = window.ShipMathCalc.compute({
+            points: +el.points.value,
+            calls: +el.calls.value,
+            credited: +el.credited.value,
+            ma: +el.ma.value, mb: +el.mb.value, mc: +el.mc.value,
+            assisted: +el.assisted.value,
+            rate: +el.rate.value,
+            tokens: +el.tokens.value,
+            price: +el.price.value
+          });
+          analytics.capture('shipmath.calculator_result_computed',{
+            hours_saved_bucket:analytics.bucket(snap.saved,[0,5,15],['0','1-5','6-15','16+']),
+            roi_bucket:analytics.bucket(snap.roi,[1,10,50],['<=1x','2-10x','11-50x','51x+']),
+            has_positive_savings:snap.saved>0
+          });
+        },700);
+      }
+    });
+  });
+
+  buildGrid(38);
+  // seed current values so first paint doesn't animate from 0
+  ['r-dollars','r-roi','r-tokencost','r-ppc','r-ppa','r-hpc','r-tpm'].forEach(function(id){ current[id]=undefined; });
+  compute();
+})();
+</script>
+<footer class="wrap" style="padding:28px 24px;color:var(--muted);font-size:13px">
+  <a href="https://corestory.ai/privacy-policy" data-content-id="corestory/privacy-policy" data-content-type="policy" data-external="corestory">Privacy Policy</a> · <button class="privacy-manage" type="button" data-consent-manage>Privacy choices</button>
+</footer>
+<section class="privacy-bar" data-analytics-consent aria-label="Analytics privacy choices" hidden>
+  <p>We use privacy-minimal analytics to understand which parts of Ship Math help. PostHog and Google Analytics both stay off until you choose; accepting lets Google Analytics set a cookie to count visits. No session replay, no advertising or ad personalisation, and no raw calculator values. See our <a href="https://corestory.ai/privacy-policy" data-content-id="corestory/privacy-policy" data-content-type="policy" data-external="corestory">Privacy Policy</a>.</p>
+  <div class="privacy-actions">
+    <button class="privacy-action" type="button" data-consent-accept>Accept analytics</button>
+    <button class="privacy-action" type="button" data-consent-reject>Reject</button>
+  </div>
+</section>
+</body>
+</html>
