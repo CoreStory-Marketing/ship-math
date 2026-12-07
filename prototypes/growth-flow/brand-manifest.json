@@ -1,0 +1,58 @@
+{
+  "repository": "CoreStory/brand",
+  "commit": "d74fb4ec3fbb860f57d3af335110cf701cf2aaab",
+  "releaseTag": null,
+  "note": "Runtime assets and font notices pinned by exact commit; unused component bundles are not included.",
+  "files": [
+    {
+      "source": "dist/tokens.css",
+      "target": "vendor/brand/dist/tokens.css",
+      "sha256": "78ae7e1f15ab412ab81d7d15c02b7c5c89e4b63d92e7e104ae333a775cc548e5"
+    },
+    {
+      "source": "design-system/assets/Logos/CoreStory-Logo-Rev-White-RGB.svg",
+      "target": "vendor/brand/design-system/assets/Logos/CoreStory-Logo-Rev-White-RGB.svg",
+      "sha256": "054a34623f94eae10e7dce1eb80a5e917cd0a3f2bdf239193da08ea1183f4aad"
+    },
+    {
+      "source": "design-system/fonts/Roboto-Light.ttf",
+      "target": "vendor/brand/design-system/fonts/Roboto-Light.ttf",
+      "sha256": "396e242e054f351378358eca1302b6a1a34c8fc59a3d848c49deb49dc4a4ef87"
+    },
+    {
+      "source": "design-system/fonts/Roboto-Regular.ttf",
+      "target": "vendor/brand/design-system/fonts/Roboto-Regular.ttf",
+      "sha256": "dece7c71bbe61710787f0839c722c65e87355dd2eb4a823e6b5488121ff81e4b"
+    },
+    {
+      "source": "design-system/fonts/Roboto-Medium.ttf",
+      "target": "vendor/brand/design-system/fonts/Roboto-Medium.ttf",
+      "sha256": "4d984240cefb093a74300bcae4b5dbd49f700e0af501eaaa079c56aa64142d2f"
+    },
+    {
+      "source": "design-system/fonts/Roboto-Bold.ttf",
+      "target": "vendor/brand/design-system/fonts/Roboto-Bold.ttf",
+      "sha256": "35757eaa996b3359022f47f164a67ee9eac04971af24c5b8fbd4b89e844ff190"
+    },
+    {
+      "source": "design-system/fonts/RobotoCondensed-Regular.ttf",
+      "target": "vendor/brand/design-system/fonts/RobotoCondensed-Regular.ttf",
+      "sha256": "ef9d48725ff2bd72cd569ca50555fb781f99cf8f3a88a3bb3c8a4c85fd574458"
+    },
+    {
+      "source": "design-system/fonts/RobotoCondensed-Bold.ttf",
+      "target": "vendor/brand/design-system/fonts/RobotoCondensed-Bold.ttf",
+      "sha256": "35140bfdde80295fbcd04dad086f51688abca96cb8c87529daf781c4462b6e33"
+    },
+    {
+      "source": "design-system/fonts/OFL-Roboto.txt",
+      "target": "vendor/brand/design-system/fonts/OFL-Roboto.txt",
+      "sha256": "061402327a96aadb0bfb694a960ed289ecd38d383e396243831ab81feb109c41"
+    },
+    {
+      "source": "design-system/fonts/OFL-RobotoCondensed.txt",
+      "target": "vendor/brand/design-system/fonts/OFL-RobotoCondensed.txt",
+      "sha256": "0e4cc6ece88573545be2ed25835363662a6182ba4a4c1b5c8feda52add30e8a6"
+    }
+  ]
+}

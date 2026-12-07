@@ -6,6 +6,12 @@ This is a sanitized source snapshot, not the production deployment repository.
 Publishing here does not deploy the website. Internal history, credentials,
 provider operations and infrastructure configuration are deliberately excluded.
 
+## Contribute
+
+Start with [CONTRIBUTING.md](CONTRIBUTING.md) for local checks and how to send a focused change or reproducible issue. GitHub sign-in is required to submit feedback.
+
+The [growth-flow prototype](prototypes/growth-flow/README.md) is a separate, runnable experiment: a one-ticket estimate, a public source-backed business rule and explicit try/share actions. Compare its estimate-first and evidence-first variants locally. It is not the production site, a product demonstration or a performance benchmark; publishing contributions does not deploy it.
+
 ## Preview and test
 
 Use a current Node.js LTS release and Python 3; no npm dependencies are required.
